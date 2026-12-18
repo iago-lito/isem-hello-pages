@@ -1,0 +1,17 @@
+pages:
+  tags: ["owned", "docker"]
+  image: archlinux
+  script:
+    - ./gen.sh Gitlab
+    - mv out public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "main"
+      changes:
+        - .gitlab-ci.yml
+        - template.html
+        - gen.sh
+    - when: manual
+      allow_failure: true
