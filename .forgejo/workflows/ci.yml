@@ -1,0 +1,19 @@
+on:
+  push:
+    branches:
+      - 'main'
+      - 'ci'
+
+jobs:
+  deploy:
+    runs-on: docker
+    container:
+      image: node
+    steps:
+      - uses: actions/checkout@v6
+      - run: ./gen.sh Codeberg
+      - uses: https://codeberg.org/git-pages/action@v2
+        with:
+          site: https://${{ forge.repository_owner }}.codeberg.page/hello_pages/
+          token: ${{ forge.token }}
+          source: out/

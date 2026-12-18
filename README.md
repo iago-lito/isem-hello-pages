@@ -1,2 +1,5 @@
 A dummy CI-generated static website
 to test forges pages deploy with custom domains.
+
+Rendered:
+- Codeberg: https://isem.codeberg.page/hello_pages/
